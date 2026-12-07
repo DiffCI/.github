@@ -1,24 +1,28 @@
 # DiffCI
 
-**Change-aware CI, with evidence behind every decision.**
+**Verification for AI coding agents.**
 
-DiffCI analyzes code changes, dependency graphs, and CI workflows to identify which work is affected
-and explain conservative execution decisions. When analysis is uncertain, the intended safety
-behavior is to fall back to running the necessary CI work.
+DiffCI tells Claude Code, Codex, Cursor (or you) which tests and checks a change affects, runs them
+before the push instead of letting them fail at the full CI gate afterwards, and leaves a receipt of
+what ran and what was skipped. Whenever the evidence is incomplete, it falls back to the full suite.
 
-DiffCI has two complementary parts:
+```sh
+npx "@diffci.com/diffci@latest" check
+```
 
-- **[DiffCI Core](https://github.com/DiffCI/core):** a public, independently usable engine under
-  AGPL-3.0-only. It includes dependency/change analysis, CI graph inference, conservative safety
-  decisions, advisory test-selection plans, portable tests, a synthetic benchmark and local compute
-  measurement. No DiffCI account or Cloud API key is required.
-- **DiffCI Cloud:** a commercial hosted product for managed infrastructure, organization management,
-  billing, enterprise dashboards, and managed acceleration. Its implementation remains private.
+DiffCI has two parts:
 
-Optional enterprise capabilities may be offered under separate source-available terms.
+- **[DiffCI Core](https://github.com/DiffCI/core):** the MIT-licensed engine, CLI, MCP server,
+  GitHub Action and GitLab component. It runs locally and needs no account. It never uploads your
+  code or reports unless you configure it; it does count runs by default
+  ([usage counting](https://github.com/DiffCI/core/blob/main/docs/telemetry.md)).
+- **[DiffCI Cloud](https://diffci.com/pricing):** the hosted team layer: merge gate, skip audit
+  trail, shared graph cache and SSO across a team's repositories. Public open-source organisations
+  get it free.
 
-The initial Core release produces advisory plans; it does not execute, skip or cancel CI jobs.
-Cost, energy and carbon calculations are estimates using explicit assumptions, not verified savings.
-See the [Core README](https://github.com/DiffCI/core#readme) for installation, scope and limitations.
+Nothing already in Core moves into a paid tier, and correctness never lives only in Cloud.
 
-[Website](https://diffci.com) · [Open evidence study](https://diffci.com/research/diffci-open-evidence-2026)
+[Website](https://diffci.com) · [Core README](https://github.com/DiffCI/core#readme) ·
+[Open evidence study](https://diffci.com/research/diffci-open-evidence-2026) ·
+[Discussions](https://github.com/DiffCI/core/discussions) · [Discord](https://discord.gg/vAftSVeYgk) ·
+[Sponsor](https://github.com/sponsors/DiffCI)
