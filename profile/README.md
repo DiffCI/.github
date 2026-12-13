@@ -24,5 +24,5 @@ Nothing already in Core moves into a paid tier, and correctness never lives only
 
 [Website](https://diffci.com) · [Core README](https://github.com/DiffCI/core#readme) ·
 [Open evidence study](https://diffci.com/research/diffci-open-evidence-2026) ·
-[Discussions](https://github.com/DiffCI/core/discussions) · [Discord](https://discord.gg/vAftSVeYgk) ·
+[Blog](https://diffci.hashnode.dev/) · [Discussions](https://github.com/DiffCI/core/discussions) · [Discord](https://discord.gg/vAftSVeYgk) ·
 [Sponsor](https://github.com/sponsors/DiffCI)
